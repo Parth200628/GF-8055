@@ -12,19 +12,28 @@ export default function MusicPlayer({ enabled }: Props) {
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = 0.35;
+    }
+  }, []);
+
+  async function startMusic() {
     if (!audioRef.current) return;
 
-    audioRef.current.volume = 0.35;
-
-    if (enabled && !playing) {
-      audioRef.current
-        .play()
-        .then(() => setPlaying(true))
-        .catch(() => {
-          console.log("Waiting for user interaction...");
-        });
+    try {
+      await audioRef.current.play();
+      setPlaying(true);
+    } catch (err) {
+      console.log(err);
     }
-  }, [enabled, playing]);
+  }
+
+  useEffect(() => {
+    if (!enabled && audioRef.current) {
+      audioRef.current.pause();
+      setPlaying(false);
+    }
+  }, [enabled]);
 
   function toggleMusic() {
     if (!audioRef.current) return;
@@ -33,18 +42,20 @@ export default function MusicPlayer({ enabled }: Props) {
       audioRef.current.pause();
       setPlaying(false);
     } else {
-      audioRef.current
-        .play()
-        .then(() => setPlaying(true))
-        .catch(() => {});
+      startMusic();
     }
   }
+
+  // Make available globally
+  useEffect(() => {
+    (window as Window & { startMusic?: () => void }).startMusic = startMusic;
+  }, []);
 
   return (
     <>
       <audio
         ref={audioRef}
-        src="/Music/love.mp3"
+        src="/music/love.mp3"
         loop
       />
 

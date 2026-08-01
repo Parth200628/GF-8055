@@ -62,11 +62,11 @@ export default function HeroReveal({ onContinue }: Props){
           Something special waiting for you...
         </motion.p>
         <motion.button
-  initial={{ opacity: 0 }}
-  animate={{ opacity: 1 }}
-  transition={{ delay: 4 }}
-  onClick={onContinue}
-  className="mt-12 bg-pink-500 hover:bg-pink-600 px-8 py-4 rounded-full text-xl font-semibold shadow-xl"
+  onClick={() => {
+    (window as Window & { startMusic?: () => void }).startMusic?.();
+    onContinue();
+  }}
+  className="..."
 >
   Continue ❤️
 </motion.button>
