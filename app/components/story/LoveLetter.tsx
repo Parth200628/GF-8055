@@ -43,50 +43,57 @@ Your Sharma ❤️`;
     }, 28);
 
     return () => clearInterval(timer);
-  }, [opened, fullLetter]);
+  }, [opened]);
 
   return (
-    <main className="min-h-screen bg-[#f7efe2] flex items-center justify-center p-8">
+    <main className="min-h-screen bg-[#f7efe2] flex items-center justify-center px-5 py-10">
 
       {!opened ? (
 
         <motion.div
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
-          whileHover={{ scale: 1.05 }}
+          whileHover={{ scale: 1.04 }}
           whileTap={{ scale: 0.97 }}
           onClick={() => setOpened(true)}
-          className="cursor-pointer bg-pink-200 rounded-2xl px-16 py-12 shadow-2xl"
+          className="cursor-pointer bg-pink-200 rounded-3xl w-full max-w-md px-8 md:px-16 py-10 md:py-12 shadow-2xl"
         >
-          <div className="text-7xl text-center">
+
+          <div className="text-6xl md:text-7xl text-center">
             💌
           </div>
 
-          <h2 className="text-3xl font-bold text-center mt-6 text-pink-700">
+          <h2 className="text-2xl md:text-3xl font-bold text-center mt-5 text-pink-700">
             A Letter For You ❤️
           </h2>
 
-          <p className="text-center mt-4 text-gray-700">
-            Click to Open
+          <p className="text-center mt-4 text-gray-700 text-base md:text-lg">
+            Tap to Open
           </p>
+
         </motion.div>
 
       ) : (
 
         <motion.div
-          initial={{ scale: 0.85, opacity: 0 }}
+          initial={{ scale: 0.9, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 0.8 }}
-          className="bg-white rounded-3xl shadow-2xl max-w-3xl w-full p-12"
+          className="bg-white rounded-3xl shadow-2xl w-full max-w-3xl p-6 md:p-12"
         >
 
-          <h1 className="text-5xl text-center mb-10">
+          <h1 className="text-5xl text-center mb-8">
             💌
           </h1>
 
-          <div className="min-h-[420px] whitespace-pre-line text-xl leading-10 text-gray-700">
+          <div className="min-h-[360px] md:min-h-[420px] whitespace-pre-line text-base md:text-xl leading-8 md:leading-10 text-gray-700">
+
             {displayText}
-            <span className="animate-pulse text-pink-500 font-bold">|</span>
+
+            <span className="animate-pulse text-pink-500 font-bold">
+              |
+            </span>
+
           </div>
 
           {displayText.length === fullLetter.length && (
@@ -100,7 +107,7 @@ Your Sharma ❤️`;
 
               <button
                 onClick={onNext}
-                className="mt-12 bg-pink-500 hover:bg-pink-600 transition text-white px-10 py-4 rounded-full text-xl shadow-xl"
+                className="mt-10 md:mt-12 bg-pink-500 hover:bg-pink-600 transition-all duration-300 text-white px-8 md:px-10 py-3 md:py-4 rounded-full text-lg md:text-xl font-semibold shadow-2xl shadow-pink-400/40"
               >
                 One More Surprise 🌹
               </button>
